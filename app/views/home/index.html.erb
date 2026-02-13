@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      background: #ffe6eb;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 80px;
+    }
+
+    .gift-box {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .gift {
+      background: #ff4d6d;
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      width: 120px;
+    }
+
+    .section {
+      display: none;
+      margin-top: 40px;
+      background: #fff0f3;
+      padding: 30px;
+      border-radius: 15px;
+      width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Valentine Day Baby 💖</h1>
+
+  <h3>Choose Your Gift 🎁</h3>
+
+  <div class="gift-box">
+    <div class="gift" onclick="showSection('letter')">💌 Letter</div>
+    <div class="gift" onclick="showSection('quiz')">🎮 Quiz</div>
+    <div class="gift" onclick="showSection('photos')">📸 Photos</div>
+  </div>
+
+  <!-- Letter Section -->
+  <div id="letter" class="section">
+    <h2>My Love Letter 💕</h2>
+    <p>
+      My Baby, <br><br>
+      You are the best thing in my life ❤️  
+      I promise to love you forever 💖
+    </p>
+  </div>
+
+  <!-- Quiz Section -->
+  <div id="quiz" class="section">
+    <h2>Love Quiz 😘</h2>
+    <p>Who loves you the most?</p>
+    <button onclick="correctAnswer()">You ❤️</button>
+    <button>Someone Else 😜</button>
+
+    <p id="quiz-result"></p>
+  </div>
+
+  <!-- Photos Section -->
+  <div id="photos" class="section">
+    <h2>Our Memories 📸</h2>
+    <img src="https://via.placeholder.com/150" />
+    <img src="https://via.placeholder.com/150" />
+    <img src="https://via.placeholder.com/150" />
+  </div>
+
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+    document.getElementById(id).style.display = "block";
+  }
+
+  function correctAnswer() {
+    document.getElementById("quiz-result").innerHTML = "Correct! I love you 💖";
+  }
+</script>
+
+</body>
+</html>

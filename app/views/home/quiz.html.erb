@@ -1,0 +1,26 @@
+<h1 style="text-align:center;margin-top:80px;">Love Meter 💘</h1>
+
+<div style="text-align:center;">
+<button onclick="win()">Check Love 💖</button>
+<div id="meter" style="margin-top:20px;font-size:30px;"></div>
+</div>
+
+<script>
+function win(){
+  let percent = Math.floor(Math.random()*20)+80;
+  document.getElementById("meter").innerHTML =
+  "Love Level: "+percent+"% ❤️";
+  for(let i=0;i<80;i++){
+    let c=document.createElement("div");
+    c.innerHTML="🎉";
+    c.style.position="absolute";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top=Math.random()*100+"vh";
+    document.body.appendChild(c);
+  }
+}
+</script>
+
+<div style="text-align:center;margin-top:40px;">
+<%= link_to "Back 💕", gifts_path %>
+</div>
