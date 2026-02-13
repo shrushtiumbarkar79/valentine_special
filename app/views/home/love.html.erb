@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Sanchu 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffc3a0, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: white;
+}
+
+p {
+    font-size: 20px;
+    color: white;
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.button-group {
+    position: relative;
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+.yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+.yesBtn:hover {
+    transform: scale(1.1);
+}
+
+.noBtn {
+    background: #555;
+    color: white;
+    position: absolute;
+}
+
+/* I LOVE YOU animation */
+.loveText {
+    font-family: 'Great Vibes', cursive;
+    font-size: 70px;
+    color: white;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d; }
+    to { text-shadow: 0 0 25px #fff, 0 0 50px #ff1e4d; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+
+    <!-- FIRST PAGE -->
+    <h1>Will you be mine Sanchu?</h1>
+    <p>Life is incredible with you ❤️</p>
+
+    <img src="/images.jpeg" alt="Cute Proposal">
+
+    <div class="button-group">
+        <button class="yesBtn" onclick="showSecondPage()">YES ❤️</button>
+        <button class="noBtn" id="noBtn">NO 😢</button>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+// Move NO button inside container
+function moveNo(btn){
+    const parent = btn.parentElement;
+    const maxX = parent.offsetWidth - btn.offsetWidth - 20;
+    const maxY = parent.offsetHeight - btn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+document.getElementById("noBtn").addEventListener("mouseover", function(){
+    moveNo(this);
+});
+
+// SECOND PAGE
+function showSecondPage(){
+    document.getElementById("content").innerHTML = `
+        <h1>Are you sure?</h1>
+        <p>Once you say yes, there’s no going back for life ❤️</p>
+
+        <div class="button-group">
+            <button class="yesBtn" onclick="showFinalLove()">Yes, definitely yes ❤️</button>
+            <button class="noBtn" id="secondNo">No 😢</button>
+        </div>
+    `;
+
+    document.getElementById("secondNo").addEventListener("mouseover", function(){
+        moveNo(this);
+    });
+}
+
+// FINAL PAGE
+function showFinalLove(){
+    document.getElementById("content").innerHTML = `
+        <div class="loveText">I LOVE YOU ❤️</div>
+        <p>Forever & Always 💍✨</p>
+    `;
+
+    confetti({
+        particleCount: 300,
+        spread: 180,
+        origin: { y: 0.6 }
+    });
+}
+
+</script>
+
+</body>
+</html>

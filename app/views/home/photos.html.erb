@@ -1,0 +1,22 @@
+<h1 style="text-align:center;margin-top:80px;">Upload Memories 📸</h1>
+
+<form action="/upload" method="post" enctype="multipart/form-data" style="text-align:center;">
+  <%= csrf_meta_tags %>
+  <input type="file" multiple onchange="preview(event)">
+  <div id="preview"></div>
+  <br>
+  <button type="submit">Final Surprise 💖</button>
+</form>
+
+<script>
+function preview(event){
+  let preview=document.getElementById("preview");
+  preview.innerHTML="";
+  for(let file of event.target.files){
+    let img=document.createElement("img");
+    img.src=URL.createObjectURL(file);
+    img.width=150;
+    preview.appendChild(img);
+  }
+}
+</script>

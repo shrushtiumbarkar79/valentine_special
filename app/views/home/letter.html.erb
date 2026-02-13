@@ -1,0 +1,19 @@
+<h1 style="text-align:center;margin-top:80px;">A Letter For You 💌</h1>
+<p id="text" style="width:60%;margin:auto;font-size:20px;"></p>
+
+<script>
+let message = "My love, you are the best thing in my life. I promise to love you forever and ever 💖";
+let i=0;
+function type(){
+  if(i<message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+</script>
+
+<div style="text-align:center;margin-top:40px;">
+<%= link_to "Back 💕", gifts_path %>
+</div>

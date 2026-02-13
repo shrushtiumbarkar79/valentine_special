@@ -1,0 +1,40 @@
+<h1 style="text-align:center;margin-top:80px;">
+  Surprise for <span id="name"></span> 💝
+</h1>
+
+<div class="cards">
+  <div onclick="go('/quiz')" class="card">🎮 Love Quiz</div>
+  <div onclick="go('/letter')" class="card">💌 Romantic Letter</div>
+  <div onclick="go('/photos')" class="card">📸 Our Memories</div>
+</div>
+
+<script>
+document.getElementById("name").innerHTML =
+localStorage.getItem("lover") || "My Love";
+
+function go(path){
+  document.body.style.opacity="0";
+  setTimeout(()=>{window.location=path;},500);
+}
+</script>
+
+<style>
+.cards{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin-top:80px;
+}
+.card{
+  background:white;
+  padding:50px;
+  border-radius:20px;
+  font-size:22px;
+  cursor:pointer;
+  transition:0.4s;
+}
+.card:hover{
+  transform:scale(1.1) rotate(3deg);
+  background:pink;
+}
+</style>
